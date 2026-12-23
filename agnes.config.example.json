@@ -1,0 +1,20 @@
+{
+  "api_key": "your_api_key_here",
+  "base_url": "https://apihub.agnes-ai.com/v1",
+  "drama_factory": {
+    "text_model": "agnes-2.5-flash",
+    "image_model": "agnes-image-2.1-flash",
+    "video_model": "agnes-video-v2.0",
+    "image_size": "1K",
+    "aspect_ratio": "9:16",
+    "video_resolution": "720p",
+    "art_style": "2D_90s_japanese_anime",
+    "story_style": "Xianxia_fantasy",
+    "video_ratio": "9:16",
+    "video_mode": "[\"imageReference:3\"]",
+    "workspace_db": "workspace.db"
+  },
+  "api_keys": [
+    "<可选：多把key轮转池，视频阶段429时自动换key冷却120秒>"
+  ]
+}

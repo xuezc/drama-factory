@@ -1,0 +1,25 @@
+# ── 密钥配置（严禁提交，仓库只保留 *.example.json 模板）──
+agnes.config.json
+image_providers.json
+
+# ── 项目生产数据与产出物 ──
+projects/
+output_*.log
+*.log
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ── 历史遗留 db 空壳（本项目为纯文件制，无数据库）──
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 临时与备份 ──
+backup_*/
+tmp_*/
+.DS_Store
+Thumbs.db

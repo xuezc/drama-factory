@@ -1,0 +1,4 @@
+openai>=1.30.0
+requests>=2.28.0
+# 可选：与原版一致的向量记忆（未安装时自动退化为本地字符 n-gram 相似度）
+# sentence-transformers>=2.2.0
