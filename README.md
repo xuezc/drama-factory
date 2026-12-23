@@ -1,5 +1,8 @@
 # Drama Factory · 漫剧工业化生产管线
 
+> 💡 **全流程免费**：只需注册一个 Agnes 免费账号（免费额度），即可从剧本包一路跑通到带字幕成片，全程零成本。
+> 📌 **当前仅支持接入 Agnes**（文本/生图/生视频一体）；其他渠道接口已预留、尚未启用。
+
 <p align="center">
   <img src="docs/screenshots/dashboard_overview.png" alt="Drama Factory 导演台总览：七阶段进度、实时质检、分镜网格" width="880"/>
 </p>
@@ -32,8 +35,7 @@
   风格守卫、渲染完整性硬门禁（缺镜拦截）、字幕不基于旧成片烧录。
 - **纯文件制数据层**：全部项目状态以 JSON 落盘于 `projects/{pid}/`，天然断点续跑、可手工兜底
   编辑、无数据库损坏风险；写盘采用临时文件 + 原子替换。
-- **多渠道生图**：默认 Agnes，可切换 gptimg（gpt-image-2）/ aixoras（doubao-seedream-4.0），
-  同一调用签名，Key 分离存放。
+- **多渠道生图抽象（当前仅接入 Agnes）**：gptimg（gpt-image-2）/ aixoras（doubao-seedream-4.0）适配代码已预留（同调用签名、Key 分离），后续接入无需改管线。
 - **链式动作衔接**：同 action_group 的下一分镜自动以上一分镜末帧作首帧，画面无缝续接。
 - **Whisper 语音 QC**：全片逐镜语音识别与剧本对白对账，字符覆盖率不达标自动重生成。
 
@@ -127,15 +129,15 @@ projects/{pid}/
 - `pip install -r requirements.txt`（另需 `imageio-ffmpeg`：`pip install imageio-ffmpeg`）
 - 可选：[whisper.cpp](https://github.com/ggml-org/whisper.cpp)（字幕烧录与语音 QC 需要，
   通过环境变量 `WHISPER_BIN` / `WHISPER_MODEL` 指定 whisper-cli 与 ggml 模型路径）
-- 一家生图/生视频服务商的 API Key（默认 Agnes，兼容 OpenAI 风格接口）
+- 一个 **Agnes 免费账号**（免费额度即可跑通全部阶段；当前仅支持 Agnes，注册即用）
 
 ### 2. 配置
 
 ```bash
-cp agnes.config.example.json agnes.config.json   # 填入 api_key；多把 key 填入 api_keys 数组
-# 可选外部生图渠道：
-cp image_providers.example.json image_providers.json
+cp agnes.config.example.json agnes.config.json   # 填入 Agnes api_key；多把免费 key 填入 api_keys 数组
 ```
+
+> 可选外部生图渠道（gptimg / aixoras）接口已预留但当前未启用：直接使用上一步的 Agnes 配置即可。
 
 关键配置项（`agnes.config.json` 的 `drama_factory` 字段）：`art_style`（画风，对应
 `prompts/skills/art_skills/` 目录名）、`story_style`、`video_ratio`（9:16 / 16:9）、
